@@ -24,5 +24,6 @@ browser.storage.onChanged.addListener(updateUI);
 
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('popupTitle').textContent = browser.i18n.getMessage('popupTitle');
+    document.getElementById('reloadNotice').textContent = browser.i18n.getMessage('reloadNotice');
     updateUI();
 });

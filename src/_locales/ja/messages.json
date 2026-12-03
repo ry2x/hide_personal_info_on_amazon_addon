@@ -13,5 +13,8 @@
   },
   "statusDisabled": {
     "message": "保護 無効"
+  },
+  "reloadNotice": {
+    "message": "再読み込みで反映されます"
   }
 }

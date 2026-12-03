@@ -13,5 +13,8 @@
     },
     "statusDisabled": {
         "message": "Protection: Disabled"
+    },
+    "reloadNotice": {
+        "message": "Reload page to apply changes"
     }
 }
