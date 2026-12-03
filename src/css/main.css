@@ -120,7 +120,7 @@
 /* ==== ポップオーバーの抑止 ====
  * 注文履歴のお届け先ポップオーバーは、開くと内容が汎用の .a-popover に移植されて
  * ぼかしが効かなくなる。トリガーの a を pointer-events: none にして開けなくする。
- * 住所は注文の詳細ページで確認できる。 */
+ * 住所は保護を一時無効化して注文の詳細ページ等で確認できる。 */
 [id^="shipToInsertionNode-shippingAddress"] a {
     pointer-events: none !important;
 }

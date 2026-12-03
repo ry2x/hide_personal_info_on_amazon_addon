@@ -1,7 +1,17 @@
 const SCRIPT_ID = 'amazon-hide-style';
 let updateQueue = Promise.resolve();
 
-// CSSを登録(すでに登録済みの場合は最新の matches 等で更新)
+function isSameScript(existing, target) {
+    const sameArray = (a = [], b = []) =>
+        a.length === b.length && a.every((v, i) => v === b[i]);
+    return (
+        existing.runAt === target.runAt &&
+        sameArray(existing.matches, target.matches) &&
+        sameArray(existing.css, target.css)
+    );
+}
+
+// CSSを登録(すでに登録済みの場合は差分があるときのみ最新の matches 等で更新)
 async function registerScript() {
     const script = {
         id: SCRIPT_ID,
@@ -12,7 +22,9 @@ async function registerScript() {
     try {
         const existing = await browser.scripting.getRegisteredContentScripts({ ids: [SCRIPT_ID] });
         if (existing.length > 0) {
-            await browser.scripting.updateContentScripts([script]);
+            if (!isSameScript(existing[0], script)) {
+                await browser.scripting.updateContentScripts([script]);
+            }
         } else {
             await browser.scripting.registerContentScripts([script]);
         }
