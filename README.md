@@ -3,7 +3,8 @@
 > [!IMPORTANT]
 >
 > これはFirefoxのアドオンです。Chromeでは動作しません。
-> 本家であるChrome版は [こちら](https://github.com/fa0311/amazon_personal_information_hide)をご覧ください。
+> 本家であるChrome版は [こちら](https://github.com/fa0311/amazon_personal_information_hide) をご覧ください。
+> なお、本アドオンは本家から特別な許可を得ずに独自に Firefox 向けに移植・配布している非公式版です。本アドオンに関する問い合わせを本家へ行わないようご注意ください。
 
 Firefox上でAmazonに表示される一部の個人情報を非表示にします<br>
 このツールを入れると Amazon に表示される名前・住所・電話番号・メールアドレス・注文番号・カード下 4 桁などが隠されます<br>
@@ -35,6 +36,5 @@ Amazon のスクリーンショットなどを SNS に共有する際にわざ�
 
 ## 仕組み
 
-Amazon ページへの適用は CSS のみで行い、アドオンのポップアップボタンから保護の有効/無効を切り替えられます<br>
-ヘッダーなどの本人情報は `display: none`、それ以外は `filter: blur()` でぼかすため、背景色やダークモードの影響を受けません<br>
-セレクタは Amazon の安定した ID・data 属性のみを使用しています
+非表示・ぼかしの仕組みの詳細については、[本家リポジトリ](https://github.com/fa0311/amazon_personal_information_hide) をご覧ください。<br>
+なお、本アドオンでは本家と異なり、ポップアップのボタンによる有効/無効の切り替えのみ JavaScript（バックグラウンド / ポップアップスクリプト）を使用しています。
